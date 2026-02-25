@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us · SurgiTools</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display (same as home) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5fafd;
+            color: #1a3b4f;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* section headers (consistent with home page) */
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0a2e44;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-underline {
+            height: 5px;
+            width: 100px;
+            background: linear-gradient(90deg, #0077b6, #4ec0e9);
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        /* mini header for the page */
+        .page-header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 40, 80, 0.05);
+            padding: 1rem 0;
+            border-bottom: 2px solid #e0eef9;
+            margin-bottom: 3rem;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: #0077b6;
+            transform: rotate(45deg);
+        }
+
+        .logo span {
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: #1a2e3f;
+        }
+        .logo span span {
+            color: #0077b6;
+        }
+
+        .back-home {
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #0077b6;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+        .back-home:hover {
+            background: #0077b6;
+            color: white;
+        }
+
+        /* Company intro (2-column) */
+        .company-intro {
+            background: white;
+            border-radius: 40px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 20px 40px -12px rgba(0,90,140,0.2);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .intro-text h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #003153;
+            margin-bottom: 1.2rem;
+        }
+
+        .intro-text p {
+            color: #2c5779;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .history-badge {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .history-item {
+            background: #f0f9ff;
+            padding: 1rem 1.8rem;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid #cce3f0;
+        }
+
+        .history-item .year {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0077b6;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .history-item .label {
+            font-size: 0.9rem;
+            color: #1f4a6e;
+            font-weight: 500;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .mv-card {
+            background: #f0f9ff;
+            padding: 1.8rem;
+            border-radius: 28px;
+            border-left: 5px solid #0077b6;
+            box-shadow: 0 8px 20px -8px rgba(0,119,182,0.2);
+        }
+
+        .mv-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #003153;
+            margin-bottom: 0.6rem;
+        }
+
+        .mv-card p {
+            color: #1f4a6e;
+        }
+
+        .intro-image img {
+            width: 100%;
+            border-radius: 36px;
+            box-shadow: 0 25px 40px -15px #0077b6;
+        }
+
+        /* Manufacturing process */
+        .process-section {
+            background: white;
+            border-radius: 40px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #f8fcff;
+            border-radius: 32px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,119,182,0.1);
+        }
+
+        .process-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -10px #0077b6;
+        }
+
+        .process-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #0077b6, #005f94);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.2rem;
+            box-shadow: 0 10px 18px -6px #0077b6;
+        }
+
+        .process-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #003153;
+            margin-bottom: 0.3rem;
+        }
+        .process-card p {
+            font-size: 0.9rem;
+            color: #2c5779;
+        }
+
+        /* Team section */
+        .team-section {
+            background: white;
+            border-radius: 40px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: #f8fcff;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -8px rgba(0,90,140,0.2);
+            transition: transform 0.3s;
+            border: 1px solid rgba(0,119,182,0.1);
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px #0077b6;
+        }
+
+        .team-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 1.8rem;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #003153;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-info .role {
+            color: #0077b6;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .team-info .bio {
+            font-size: 0.95rem;
+            color: #2c5779;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            background: white;
+            border-radius: 40px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -8px rgba(0,90,140,0.3);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            background: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: #003153;
+            border-top: 1px solid #e0eef9;
+        }
+
+        /* Footer (simplified but matching home) */
+        .site-footer {
+            background: #0b2b40;
+            color: #e0f0fa;
+            padding: 3rem 2rem 1.5rem;
+            border-top: 6px solid #0077b6;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #0077b6;
+            display: inline-block;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: #c0d9e8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #a0b8cc;
+            font-size: 0.9rem;
+        }
+
+        /* responsive */
+        @media (max-width: 900px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .intro-image {
+                order: -1;
+            }
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            .history-badge {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .company-intro, .process-section, .team-section, .gallery-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- simple header (consistent with home) -->
+    <header class="page-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-scalpel"></i>
+                <span>Surgi<span>Tools</span></span>
+            </div>
+            <a href="index.html" class="back-home"><i class="fas fa-home"></i> Home</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ===== COMPANY INTRODUCTION ===== -->
+        <section class="company-intro">
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <h2>Setting the Standard in Surgical Excellence</h2>
+                    <p>SurgiTools was founded in 1985 with a mission to deliver the highest quality surgical instruments. Over four decades, we have grown into a trusted partner for hospitals and surgeons worldwide, combining German precision with innovative manufacturing.</p>
+                    
+                    <div class="history-badge">
+                        <div class="history-item">
+                            <span class="year">1985</span>
+                            <span class="label">Founded</span>
+                        </div>
+                        <div class="history-item">
+                            <span class="year">600+</span>
+                            <span class="label">Hospitals</span>
+                        </div>
+                        <div class="history-item">
+                            <span class="year">50+</span>
+                            <span class="label">Countries</span>
+                        </div>
+                    </div>
+
+                    <div class="mission-vision">
+                        <div class="mv-card">
+                            <h3>Our Vision</h3>
+                            <p>To be the global leader in surgical innovation, empowering surgeons with precision tools that save lives.</p>
+                        </div>
+                        <div class="mv-card">
+                            <h3>Our Mission</h3>
+                            <p>Deliver uncompromising quality through continuous research, skilled craftsmanship, and customer partnership.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-image">
+                    <img src="https://images.unsplash.com/photo-1581595219315-a187dbe6c3f8?q=80&w=2070&auto=format&fit=crop" alt="Surgical team in operating room">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MANUFACTURING PROCESS ===== -->
+        <section class="process-section">
+            <div class="section-header">
+                <h2 class="section-title">Our Manufacturing Process</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-icon"><i class="fas fa-cubes"></i></div>
+                    <h3>Raw Material</h3>
+                    <p>German stainless steel, rigorously tested</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>Forging</h3>
+                    <p>Precision hot forging for strength</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-icon"><i class="fas fa-cut"></i></div>
+                    <h3>Shaping</h3>
+                    <p>CNC machining & hand finishing</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-icon"><i class="fas fa-brush"></i></div>
+                    <h3>Polishing</h3>
+                    <p>Mirror finish for corrosion resistance</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Quality Check</h3>
+                    <p>ISO 13485 certified inspection</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-icon"><i class="fas fa-box"></i></div>
+                    <h3>Packaging</h3>
+                    <p>Sterile, secure, ready for shipment</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== OUR TEAM ===== -->
+        <section class="team-section">
+            <div class="section-header">
+                <h2 class="section-title">Our Leadership</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img class="team-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1887&auto=format&fit=crop" alt="CEO">
+                    <div class="team-info">
+                        <h3>Dr. James Carter</h3>
+                        <div class="role">CEO</div>
+                        <div class="bio">25+ years in medical device leadership, former head of global operations at J&J.</div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img class="team-img" src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=2070&auto=format&fit=crop" alt="Production Manager">
+                    <div class="team-info">
+                        <h3>Michael Chen</h3>
+                        <div class="role">Production Manager</div>
+                        <div class="bio">Expert in lean manufacturing and precision engineering.</div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img class="team-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1888&auto=format&fit=crop" alt="Quality Control Head">
+                    <div class="team-info">
+                        <h3>Sarah Voss</h3>
+                        <div class="role">Quality Control Head</div>
+                        <div class="bio">Ensures every instrument meets ISO 13485 standards.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FACTORY GALLERY ===== -->
+        <section class="gallery-section">
+            <div class="section-header">
+                <h2 class="section-title">Factory Gallery</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=2070&auto=format&fit=crop" alt="Modern Workshop">
+                    <div class="gallery-caption">Modern Workshop</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd5c9c?q=80&w=2070&auto=format&fit=crop" alt="CNC Machines">
+                    <div class="gallery-caption">CNC Precision Machines</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e6b76f?q=80&w=2070&auto=format&fit=crop" alt="Skilled Workers">
+                    <div class="gallery-caption">Skilled Craftsmen</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581595219315-a187dbe6c3f8?q=80&w=2070&auto=format&fit=crop" alt="Quality Lab">
+                    <div class="gallery-caption">Quality Control Lab</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1925&auto=format&fit=crop" alt="Sterile Packaging">
+                    <div class="gallery-caption">Sterile Packaging Area</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581595219315-a187dbe6c3f8?q=80&w=2070&auto=format&fit=crop" alt="Assembly Line">
+                    <div class="gallery-caption">Assembly Line</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FOOTER (simplified, matching home) ===== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>SurgiTools</h3>
+                <p style="color:#c0d9e8; margin-bottom:1rem;">Precision · Quality · Trust</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Orthopedic</a></li>
+                    <li><a href="#">Dental</a></li>
+                    <li><a href="#">General Surgery</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p style="color:#c0d9e8;"><i class="fas fa-phone-alt"></i> +1 (800) 555-1234</p>
+                <p style="color:#c0d9e8;"><i class="fas fa-envelope"></i> info@surgitools.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SurgiTools. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
